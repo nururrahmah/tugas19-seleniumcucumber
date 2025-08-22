@@ -6,10 +6,9 @@ import io.cucumber.junit.CucumberOptions;
 
 @RunWith(Cucumber.class)
 @CucumberOptions(
-    features = "src/test/resources/features",
-    glue = {"stepDefinitions"},
-    plugin = {"pretty", "html:target/cucumber-report.html"},
-    monochrome = true
+        features = "src/test/resources/features",
+        glue = {"hooks","stepDefinitions"},
+        plugin = {"pretty", "html:target/cucumber-report.html", "json:target/cucumber-report.json"},
+        monochrome = true
 )
-public class TestRunner {
-}
+public class TestRunner { }
